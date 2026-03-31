@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج الإجابة — الاختبار القصير الثاني</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Amiri', 'Arial', sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    direction: rtl;
+    padding: 20px;
+  }
+
+  .page {
+    background: white;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  /* ===== HEADER ===== */
+  .main-header {
+    background: linear-gradient(135deg, #1a3a6e 0%, #2563a8 50%, #1a7abf 100%);
+    padding: 28px 32px 20px;
+    text-align: center;
+    color: white;
+  }
+
+  .main-header h1 {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .main-header p {
+    font-size: 13px;
+    opacity: 0.88;
+    margin-bottom: 3px;
+  }
+
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ===== MODEL HEADER ===== */
+  .model-block {
+    margin-bottom: 0;
+  }
+
+  .model-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 28px;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .model-a .model-header { background: linear-gradient(90deg, #1d5fa8, #2980b9); }
+  .model-b .model-header { background: linear-gradient(90deg, #1a7a4e, #27ae60); }
+  .model-c .model-header { background: linear-gradient(90deg, #b5451b, #e67e22); }
+
+  .model-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  /* ===== SECTION ===== */
+  .section {
+    padding: 18px 28px 6px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+  }
+
+  .section-title .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .section-adabi .section-title { color: #7b3f00; border-color: #e67e22; }
+  .section-adabi .dot { background: #e67e22; }
+
+  .section-nahw .section-title { color: #0d4f2a; border-color: #27ae60; }
+  .section-nahw .dot { background: #27ae60; }
+
+  .section-imla .section-title { color: #1a3a6e; border-color: #2563a8; }
+  .section-imla .dot { background: #2563a8; }
+
+  /* ===== TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+
+  thead tr {
+    background: #f0f4ff;
+  }
+
+  .section-adabi thead tr { background: #fff3e0; }
+  .section-nahw thead tr { background: #e8f8f0; }
+  .section-imla thead tr { background: #e8f0ff; }
+
+  th {
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    text-align: center;
+    border: 1px solid #dde3ee;
+  }
+
+  td {
+    padding: 9px 14px;
+    border: 1px solid #e4e8f0;
+    vertical-align: middle;
+    line-height: 1.65;
+  }
+
+  tr:nth-child(even) td { background: #fbfcff; }
+
+  .section-adabi tr:nth-child(even) td { background: #fffbf5; }
+  .section-nahw tr:nth-child(even) td { background: #f5fffb; }
+  .section-imla tr:nth-child(even) td { background: #f5f7ff; }
+
+  .q-label {
+    font-weight: 700;
+    color: #555;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .answer {
+    color: #1a1a2e;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .answer strong {
+    color: #c0392b;
+  }
+
+  .degree-badge {
+    display: inline-block;
+    background: #eaf4fb;
+    border: 1px solid #aed6f1;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 11.5px;
+    color: #1a5276;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .section-adabi .degree-badge { background: #fef9e7; border-color: #f9ca57; color: #7d6608; }
+  .section-nahw .degree-badge { background: #eafaf1; border-color: #82e0aa; color: #0e6b38; }
+  .section-imla .degree-badge { background: #eaf2fb; border-color: #aed6f1; color: #1a5276; }
+
+  /* ===== DIVIDER ===== */
+  .model-divider {
+    height: 6px;
+    background: linear-gradient(90deg, #1a3a6e, #2563a8, #27ae60, #e67e22);
+    opacity: 0.15;
+    margin: 0;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer-note {
+    background: #f8f9fd;
+    border-top: 2px solid #e8ecf5;
+    padding: 14px 28px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+    line-height: 1.8;
+  }
+
+  .footer-note strong { color: #1a3a6e; }
+
+  /* score strip */
+  .score-strip {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid #e0e6f0;
+  }
+
+  .score-cell {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    border-left: 1px solid #e0e6f0;
+  }
+  .score-cell:last-child { border-left: none; }
+
+  .score-cell .num {
+    display: block;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .score-cell.adabi .num { color: #e67e22; }
+  .score-cell.nahw .num { color: #27ae60; }
+  .score-cell.imla .num { color: #2563a8; }
+  .score-cell.total .num { color: #c0392b; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; margin: 0 auto 30px; }
+    .model-divider { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================================================
+     PAGE 1: HEADER + MODEL A
+     ====================================================== -->
+<div class="page">
+
+  <!-- Main Header -->
+  <div class="main-header">
+    <h1>📋 نموذج الإجابة — الاختبار القصير الثاني</h1>
+    <p>مادة: لغتي الجميلة &nbsp;|&nbsp; الصف الخامس الأساسي &nbsp;|&nbsp; الفصل الدراسي الثاني 2025/2026م</p>
+    <p>مدرسة سعد بن معاذ للتعليم الأساسي &nbsp;|&nbsp; للمعلم الأستاذ: خليل البلوشي</p>
+    <div class="badge-row">
+      <span class="badge">النصوص الأدبية: 4 درجات</span>
+      <span class="badge">النحو والصرف: 5 درجات</span>
+      <span class="badge">الإملاء والترقيم: 6 درجات</span>
+      <span class="badge">المجموع: 15 درجة</span>
+    </div>
+  </div>
+
+  <!-- Score Strip -->
+  <div class="score-strip">
+    <div class="score-cell adabi"><span class="num">4</span>النصوص الأدبية</div>
+    <div class="score-cell nahw"><span class="num">5</span>النحو والصرف</div>
+    <div class="score-cell imla"><span class="num">6</span>الإملاء والترقيم</div>
+    <div class="score-cell total"><span class="num">15</span>المجموع الكلي</div>
+  </div>
+
+  <!-- ============ MODEL A ============ -->
+  <div class="model-block model-a">
+    <div class="model-header">
+      <div class="model-icon">أ</div>
+      <span>النموذج الأول (أ)</span>
+    </div>
+
+    <!-- SECTION 1: ADABI -->
+    <div class="section section-adabi">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>أولًا: النصوص الأدبية</span>
+        <span class="degree-badge">4 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الأول</td>
+            <td class="q-label">أ</td>
+            <td class="answer"><strong>فحيَّا</strong> (بمعنى: حيَّاه وسلَّم عليه)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب</td>
+            <td class="answer"><strong>2 — قصة شعرية</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الثاني</td>
+            <td class="q-label">أ — الشخصيات</td>
+            <td class="answer">الغراب والثعلب</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — الحدث</td>
+            <td class="answer">خداع الثعلب للغراب عن طريق الإطراء الزائف حتى أسقط جبنته</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">السؤال الثاني</td>
+            <td class="q-label">ب — البيت الدال</td>
+            <td class="answer"><strong>فأفرجَ منقارَه فإذا بجبنتِه في فمٍ أيِّ فمْ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label" colspan="2">ملاحظة الإجابات</td>
+            <td class="answer" colspan="2">يُقبل أي إجابة صحيحة مضمونًا في تحديد الشخصيات والحدث</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2: NAHW -->
+    <div class="section section-nahw">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>ثانيًا: النحو والصرف</span>
+        <span class="degree-badge">5 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="3">السؤال الثالث</td>
+            <td class="q-label">أ — الحرف 1</td>
+            <td class="answer"><strong>إنَّ</strong> — اسمه: <strong>طالبَ العلمِ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — الحرف 2</td>
+            <td class="answer"><strong>لَيْتَ</strong> — اسمه: <strong>كلَّ إنسانٍ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — إعراب</td>
+            <td class="answer">مفتاحُ: <strong>خبر لعلَّ، مرفوع، وعلامة رفعه الضمة الظاهرة على آخره</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">السؤال الثالث</td>
+            <td class="q-label">ج — التصويب</td>
+            <td class="answer"><strong>إنَّ الصِّدقَ فضيلةٌ</strong> (نصب اسم إنَّ: الصدقَ)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الرابع</td>
+            <td class="q-label">أ — إكمال</td>
+            <td class="answer">يُقبل أي حرف ناسخ مناسب: <strong>إنَّ / لعلَّ / لَيْتَ / كأنَّ / لكنَّ</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — اختيار</td>
+            <td class="answer"><strong>1 — مرفوعًا</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: IMLA -->
+    <div class="section section-imla">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>ثالثًا: الإملاء والترقيم</span>
+        <span class="degree-badge">6 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="3">السؤال الخامس</td>
+            <td class="q-label">رمى الصياد</td>
+            <td class="answer"><strong>رمى</strong> — ثلاثي أصل ألفه ياء</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">اعتلى الخطيب</td>
+            <td class="answer"><strong>اعتلى</strong> — غير ثلاثي → ألف مقصورة</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">سرى المسافر</td>
+            <td class="answer"><strong>سرى</strong> — ثلاثي أصل ألفه ياء</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="3">السؤال السادس</td>
+            <td class="q-label">أ — الترقيم</td>
+            <td class="answer">قالت المعلمة للطلاب<strong>:</strong> <strong>"</strong>المطالعة اليومية تنمي الفكر<strong>؛</strong> فهي تُوسِّع المعرفة وتثري اللغة.<strong>"</strong></td>
+            <td class="q-label">2</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — التنصيص</td>
+            <td class="answer"><strong>الفاصلة المنقوطة (؛)</strong> — غير صحيح (تُوضع بين جملتين ثانيتهما سبب للأولى)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — الفاصلة</td>
+            <td class="answer"><strong>صح</strong> — علامة التنصيص تُستخدم للكلام المنقول بنصه</td>
+            <td class="q-label">½</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="model-divider"></div>
+
+  <!-- ============ MODEL B ============ -->
+  <div class="model-block model-b">
+    <div class="model-header">
+      <div class="model-icon">ب</div>
+      <span>النموذج الثاني (ب)</span>
+    </div>
+
+    <!-- SECTION 1: ADABI -->
+    <div class="section section-adabi">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>أولًا: النصوص الأدبية</span>
+        <span class="degree-badge">4 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الأول</td>
+            <td class="q-label">أ</td>
+            <td class="answer"><strong>النَّهَم</strong> (بمعنى: الشَّرَه والجشع)</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب</td>
+            <td class="answer"><strong>2 — المكر والخداع</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الثاني</td>
+            <td class="q-label">أ — البيت الدال</td>
+            <td class="answer"><strong>فكادَ الغرابُ يذوبُ حياءً وأنشأَ يقرعُ سنَّ النَّدَمْ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — القيمة</td>
+            <td class="answer">لا ينبغي للإنسان أن ينخدع بالمديح الزائف / الحذر من المتملقين</td>
+            <td class="q-label">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2: NAHW -->
+    <div class="section section-nahw">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>ثانيًا: النحو والصرف</span>
+        <span class="degree-badge">5 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="3">السؤال الثالث</td>
+            <td class="q-label">أ — الجملة 1</td>
+            <td class="answer">الحرف: <strong>كأنَّ</strong> &nbsp;|&nbsp; الاسم المنصوب: <strong>المدرسةَ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — الجملة 2</td>
+            <td class="answer">الحرف: <strong>إنَّ</strong> &nbsp;|&nbsp; الاسم المنصوب: <strong>الطالبَ المجتهدَ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — الضبط</td>
+            <td class="answer">المعلمَ (منصوب) — البستانِ (مجرور بـ "في")</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">السؤال الثالث</td>
+            <td class="q-label">ج — الإدخال</td>
+            <td class="answer"><strong>إنَّ الصحةَ كنزٌ</strong> — أو أي حرف ناسخ مناسب مع الضبط الصحيح</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الرابع</td>
+            <td class="q-label">أ — الترتيب</td>
+            <td class="answer"><strong>إنَّ الاجتهادَ مفتاحُ النجاح</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — اختيار</td>
+            <td class="answer"><strong>3 — أصبحَ</strong> (فعل ناسخ وليس حرفًا ناسخًا)</td>
+            <td class="q-label">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: IMLA -->
+    <div class="section section-imla">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>ثالثًا: الإملاء والترقيم</span>
+        <span class="degree-badge">6 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الخامس</td>
+            <td class="q-label">أ — (مشى)</td>
+            <td class="answer">أصل ألفه: <strong>ياء</strong> ✓</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — (استدعى)</td>
+            <td class="answer">تُكتب ألفه: <strong>مقصورة</strong> ✓ (غير ثلاثي بدون ياء قبل الألف)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="3">السؤال الخامس</td>
+            <td class="q-label">ب — سعا</td>
+            <td class="answer"><strong>سعى</strong> — ثلاثي أصل ألفه ياء (يسعى)</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — استغنا</td>
+            <td class="answer"><strong>استغنى</strong> — غير ثلاثي → مقصورة دائمًا</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — أحيا</td>
+            <td class="answer"><strong>أحيا</strong> ✓ — غير ثلاثي سُبقت ألفه بياء → ممدودة (صحيح)</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال السادس</td>
+            <td class="q-label">أ — الترقيم</td>
+            <td class="answer">كتب الطالب في ورقته<strong>:</strong> <strong>"</strong>الوطن أمانة في أعناقنا<strong>؛</strong> ولذلك يجب أن نُخلص له بكل ما نستطيع.<strong>"</strong> قرأها المعلم وابتسم معجبًا<strong>.</strong></td>
+            <td class="q-label">2</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — إكمال</td>
+            <td class="answer">علامة الترقيم: <strong>الفاصلة المنقوطة (؛)</strong> &nbsp;|&nbsp; الكلام المنقول يوضع بين: <strong>علامتَي التنصيص (" ")</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="model-divider"></div>
+
+  <!-- ============ MODEL C ============ -->
+  <div class="model-block model-c">
+    <div class="model-header">
+      <div class="model-icon">ج</div>
+      <span>النموذج الثالث (ج)</span>
+    </div>
+
+    <!-- SECTION 1: ADABI -->
+    <div class="section section-adabi">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>أولًا: النصوص الأدبية</span>
+        <span class="degree-badge">4 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الأول</td>
+            <td class="q-label">أ</td>
+            <td class="answer"><strong>ذو الدهاء</strong> (يدل على الفطنة والاحتيال)</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — التوضيح</td>
+            <td class="answer">شعر الغراب بخجل شديد وندم عميق على انخداعه بكلام الثعلب</td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الثاني</td>
+            <td class="q-label">أ — الألفاظ</td>
+            <td class="answer">أي ثلاثة من: <strong>باهر / بديع / زاهي / جميل / الحسن / الملامح</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — الوصف</td>
+            <td class="answer">الغراب طائر سريع الانخداع بالمديح، ساذج يفتقر إلى الحكمة / يقبل أي إجابة منطقية مبررة</td>
+            <td class="q-label">1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 2: NAHW -->
+    <div class="section section-nahw">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>ثانيًا: النحو والصرف</span>
+        <span class="degree-badge">5 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="5">السؤال الثالث</td>
+            <td class="q-label">أ — 1</td>
+            <td class="answer"><strong>إنَّ</strong> &nbsp;—&nbsp; اسمه: <strong>الأملَ</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — 2</td>
+            <td class="answer"><strong>لَيْتَ</strong> &nbsp;—&nbsp; اسمه: <strong>كلَّ إنسانٍ</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — 3</td>
+            <td class="answer"><strong>لعلَّ</strong> &nbsp;—&nbsp; اسمه: <strong>التفاؤلَ</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — 4</td>
+            <td class="answer"><strong>كأنَّ</strong> &nbsp;—&nbsp; اسمه: <strong>الأملَ</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — إعراب</td>
+            <td class="answer">بابٌ: <strong>خبر لعلَّ، مرفوع، وعلامة رفعه الضمة الظاهرة على آخره</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">السؤال الثالث</td>
+            <td class="q-label">ج — التحويل</td>
+            <td class="answer"><strong>إنَّ الساحةَ الجديدةَ واسعةٌ</strong> — أو أي حرف ناسخ مناسب مع الضبط الصحيح</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال الرابع</td>
+            <td class="q-label">أ — التحديد</td>
+            <td class="answer">الحروف الناسخة: <strong>إنَّ — أنَّ — كأنَّ — لعلَّ — لَيْتَ — لكنَّ</strong></td>
+            <td class="q-label">1</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — إكمال</td>
+            <td class="answer">تدخل على الجملة <strong>الاسمية</strong> فتنصب <strong>اسمَها</strong> وترفع <strong>خبرَها</strong></td>
+            <td class="q-label">½</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: IMLA -->
+    <div class="section section-imla">
+      <div class="section-title">
+        <span class="dot"></span>
+        <span>ثالثًا: الإملاء والترقيم</span>
+        <span class="degree-badge">6 درجات</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">رقم السؤال</th>
+            <th style="width:16%">الجزء</th>
+            <th>الإجابة الصحيحة</th>
+            <th style="width:12%">الدرجة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="q-label" rowspan="4">السؤال الخامس</td>
+            <td class="q-label">أ — دعا</td>
+            <td class="answer"><strong>دعا ← واو</strong> (يدعو)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — رمى</td>
+            <td class="answer"><strong>رمى ← ياء</strong> (يرمي)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — أعطى</td>
+            <td class="answer"><strong>أعطى ← مقصورة دائمًا</strong> (غير ثلاثي)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">أ — مشى</td>
+            <td class="answer"><strong>مشى ← ياء</strong> (يمشي)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="3">السؤال الخامس</td>
+            <td class="q-label">ب — يسمو</td>
+            <td class="answer"><strong>سما</strong> — ثلاثي أصل ألفه واو (يسمو)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — يرمي</td>
+            <td class="answer"><strong>رمى</strong> — ثلاثي أصل ألفه ياء (يرمي)</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — يستدعي</td>
+            <td class="answer"><strong>استدعى</strong> — غير ثلاثي → مقصورة دائمًا</td>
+            <td class="q-label">½</td>
+          </tr>
+          <tr>
+            <td class="q-label" rowspan="2">السؤال السادس</td>
+            <td class="q-label">أ — الترقيم</td>
+            <td class="answer">قال المرشد<strong>:</strong> <strong>"</strong>مرحبًا بكم في هذا الصرح العظيم<strong>،</strong> الذي يحكي تاريخ عُمان العريق.<strong>"</strong> فاستمع الطلاب بانتباه وإعجاب<strong>.</strong></td>
+            <td class="q-label">1½</td>
+          </tr>
+          <tr>
+            <td class="q-label">ب — الربط</td>
+            <td class="answer"><strong>؛ الفاصلة المنقوطة</strong> ← بين جملتين الثانية سبب للأولى &nbsp;|&nbsp; <strong>" " التنصيص</strong> ← الكلام المنقول بنصه</td>
+            <td class="q-label">½</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    📌 مبني وفق <strong>وثيقة تقويم تعلّم الطلبة في مادة اللغة العربية للصفوف 5-9</strong> &nbsp;|&nbsp;
+    الاختبار القصير الثاني: أدبي 4 + نحو 5 + إملاء وترقيم 6 = <strong>15 درجة</strong>
+    &nbsp;|&nbsp; العام الدراسي 2025/2026م
+  </div>
+
+</div><!-- end page -->
+</body>
+</html>
